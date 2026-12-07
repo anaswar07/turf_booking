@@ -1,0 +1,102 @@
+# account admin ==========
+###
+POST http://127.0.0.1:8000/owner/register/
+Content-Type: application/json
+
+{
+    "username":"admin",
+    "email":"admin@gmail.com",
+    "password":"admin@123"
+}
+
+# account player ==========
+###
+POST http://127.0.0.1:8000/player/register/
+Content-Type: application/json
+
+{
+    "username":"player",
+    "email":"player@gmail.com",
+    "password":"player@123"
+}
+
+
+
+
+
+
+# =========api call for list turf 
+###
+GET http://127.0.0.1:8000/turf/
+Accept: application/json
+Authorization: Basic admin:admin@123
+
+#create turf deatial
+###
+POST http://127.0.0.1:8000/turf/
+Content-Type: application/json
+Authorization: Basic admin:admin@123
+
+{
+    "name":"game",
+    "location":"alathur",
+    "address":"game all,alathur",
+    "description":"decc...",
+    "opening_time":"06:00",
+    "closing_time":"01:00",
+    "day_price":600,
+    "night_price":1000,
+    "facilities":"parking,rest room"
+}
+
+# turf retrive data
+###
+GET http://127.0.0.1:8000/turf/3/
+Accept: application/json
+Authorization: Basic admin:admin@123
+
+# update
+###
+PUT  http://127.0.0.1:8000/turf/3/
+Content-Type: application/json
+Authorization: Basic admin:admin@123
+
+{
+    "name":"gameworld",
+    "location":"abcd",
+    "address":"gamezone,abcd",
+    "description":"mud ground",
+    "opening_time":"06:00",
+    "closing_time":"01:00",
+    "day_price":550,
+    "night_price":900,
+    "facilities":"parking,rest_room_under_process"
+}
+
+
+# reservation========
+###
+POST http://127.0.0.1:8000/booking/
+Content-Type: application/json
+Authorization: Basic player:player@123
+
+{
+    "name":"ram",
+    "phone":"2344567789",
+    "email":"ram@gmail.com",
+    "turf":7,
+    "match_date":"2026-11-11",
+    "duration":2,
+    "start_time":"7:00"
+}
+
+
+# booking summart
+###
+POST http://127.0.0.1:8000/booking/summary/
+Content-Type: application/json
+
+{
+    "turf":1,
+    "match_date":"2026-11-11"
+}
